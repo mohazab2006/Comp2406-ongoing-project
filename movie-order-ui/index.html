@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Weekend Rentals</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Weekend Movie Rentals</h1>
+      <div class="service-select">
+        <label for="serviceSelect">Streaming service:</label>
+        <select id="serviceSelect" aria-label="Select streaming service">
+          <option value="" selected>Select a service...</option>
+        </select>
+      </div>
+      <div id="serviceInfo" class="service-info hidden"></div>
+    </header>
+
+    <nav id="genreBar" class="genre-bar hidden" aria-label="Movie genres"></nav>
+
+    <main id="mainContent" class="main-content hidden">
+      <section class="movies-column">
+        <h2 id="moviesHeading">Movies</h2>
+        <div id="moviesList" class="movies-list"></div>
+      </section>
+      <section class="order-column">
+        <h2>Current Order</h2>
+        <div id="orderSummary" class="order-summary"></div>
+      </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>

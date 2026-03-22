@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>"Movie Weekend" Planner</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand-row">
+            <img src="images/selected.svg" alt="Planner logo" class="site-logo">
+            <h1>"Movie Weekend" Planner</h1>
+        </div>
+        <nav class="top-nav">
+            <a href="/">Home</a>
+            <a href="/orderForm.html" class="active">Order Form</a>
+            <a href="/stats">Statistics</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro-row">
+            <label for="serviceSelect">Browse Movies From Streaming Service:</label>
+            <select id="serviceSelect">
+                <option value="">-- Select a Service --</option>
+            </select>
+        </section>
+
+        <div class="service-info">
+            <h2 id="serviceName"></h2>
+            <p id="minOrder"></p>
+            <p id="serviceFee"></p>
+        </div>
+
+        <!-- Genres across top -->
+        <nav class="genres-top">
+            <ul id="genreList">
+            </ul>
+        </nav>
+
+        <!-- Movies and Order columns -->
+        <div class="columns">
+            <section class="movies-column" id="moviesColumn">
+                <h3 id="movie-list">Movies</h3>
+                <div id="moviesContainer"></div>
+            </section>
+
+            <aside class="order-column">
+                <h3>Current Order</h3>
+                <ul id="orderList"></ul>
+                <div class="order-totals">
+                    <p id="total-fees"></p>
+                    <p id="subtotal"></p>
+                    <p id="tax"></p>
+                    <p id="total"></p>
+                    <p id="minOrderMsg" class="minOrderMsg"></p>
+                    <button id="submitOrder" class="hidden">Place Order</button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="interact.js"></script>
+</body>
+</html>
