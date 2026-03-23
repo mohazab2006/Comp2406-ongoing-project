@@ -1,0 +1,13 @@
+{
+  "name": "movie-weekend-planner",
+  "version": "1.0.0",
+  "description": "COMP2406 Assignment 3 - Movie Weekend Planner with Express and Pug",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "pug": "^3.0.2"
+  }
+}

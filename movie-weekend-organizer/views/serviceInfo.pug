@@ -1,0 +1,96 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    title= 'Admin - ' + service.name
+    link(rel="stylesheet" href="/styles/styles.css")
+  body
+    include partials/header
+    main
+      .admin-container
+
+        h2= service.name
+
+        //- ── Service Information ────────────────────────────────────────────
+        section
+          h3 Service Information
+          .field-group
+            label(for="serviceName") Name:
+            input#serviceName(type="text" value=service.name)
+          .field-group
+            label(for="serviceFee") Service Fee ($):
+            input#serviceFee(type="number" step="0.01" min="0" value=service.serviceFee)
+          .field-group
+            label(for="minOrder") Min Order ($):
+            input#minOrder(type="number" step="0.01" min="0" value=service.minOrder)
+          button#saveChanges Save Changes
+
+        //- ── Genre Management ───────────────────────────────────────────────
+        section
+          h3 Add Genre
+          .field-group
+            input#genreName(type="text" placeholder="New genre name")
+            button#addGenre Add Genre
+
+        //- ── Movie Management ───────────────────────────────────────────────
+        - const genreNames = Object.keys(service.genres)
+        section
+          h3 Add Movie
+          if genreNames.length === 0
+            p.no-genres-msg No genres defined yet — add a genre above before adding movies.
+          else
+            .field-group
+              label(for="genreSelect") Genre:
+              select#genreSelect
+                each genreName in genreNames
+                  option(value=genreName)= genreName
+            .field-group
+              label(for="movieTitle") Title:
+              input#movieTitle(type="text" placeholder="Movie title")
+            .field-group
+              label(for="movieDesc") Description:
+              input#movieDesc(type="text" placeholder="Movie description")
+            .field-group
+              label(for="movieYear") Year:
+              input#movieYear(type="number" placeholder="e.g. 2024" min="1900" max="2100")
+            .field-group
+              label(for="moviePrice") Price ($):
+              input#moviePrice(type="number" step="0.01" min="0" placeholder="e.g. 4.99")
+            button#addMovie Add Movie
+
+        //- ── Movies List (grouped by genre) ────────────────────────────────
+        section
+          h3 All Movies by Genre
+          if genreNames.length === 0
+            p No genres or movies available.
+          else
+            each movies, genreName in service.genres
+              h4= genreName
+              if movies.length === 0
+                p.no-movies-msg No movies in this genre yet.
+              else
+                table.movies-table
+                  thead
+                    tr
+                      th ID
+                      th Title
+                      th Description
+                      th Year
+                      th Price
+                      th Remove
+                  tbody
+                    each movie in movies
+                      tr
+                        td= movie.id
+                        td= movie.title
+                        td= movie.description
+                        td= movie.year
+                        td= '$' + movie.price.toFixed(2)
+                        td
+                          img.remove-img(
+                            src="/images/remove.svg"
+                            alt="Remove"
+                            data-id=movie.id
+                          )
+
+    script(src="/scripts/serviceInfo.js")

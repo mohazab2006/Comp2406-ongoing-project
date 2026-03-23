@@ -1,0 +1,34 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    title Admin - Streaming Services
+    link(rel="stylesheet" href="/styles/styles.css")
+  body
+    include partials/header
+    main
+      .admin-container
+        h2 Streaming Services Admin
+
+        section
+          h3 All Services
+          if services.length === 0
+            p No streaming services available.
+          else
+            ul.services-list
+              each service in services
+                li
+                  a(href=`/services/${service.id}`)= service.name
+                  img.remove-img(
+                    src="/images/remove.svg"
+                    alt="Remove"
+                    data-id=service.id
+                  )
+
+        section
+          h3 Add New Service
+          .field-group
+            input#newServiceName(type="text" placeholder="Enter service name")
+            button#addService Add Service
+
+    script(src="/scripts/services.js")
