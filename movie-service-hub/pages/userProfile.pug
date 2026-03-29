@@ -1,0 +1,83 @@
+﻿doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        title= profileUser.username + " Profile"
+        link(rel="stylesheet", href="/styles/styles.css")
+        link(rel="stylesheet", href="/styles/editStyles.css")
+        script.
+            const profileUserId = '!{String(profileUser._id)}';
+            const canEditProfile = !{canEdit ? 'true' : 'false'};
+        script(src="/scripts/userProfile.js", defer)
+    body
+        include header.pug
+
+        main.container
+            .top-cards
+                .cards-row
+                    section.service-card
+                        h2 User Profile
+                        form#profileForm
+                            .form-row
+                                label(for="profileUsername") Username:
+                                input#profileUsername(type="text", value=profileUser.username, disabled=!canEdit)
+                            .form-row
+                                label(for="profilePassword") Password:
+                                if canEdit
+                                    input#profilePassword(type="password", placeholder="Enter password")
+                                else
+                                    span.readonly-value *****
+                            .form-row
+                                label(for="confirmPassword") Confirm Password:
+                                if canEdit
+                                    input#confirmPassword(type="password", placeholder="Re-enter password")
+                                else
+                                    span.readonly-value *****
+                            .form-row
+                                label(for="profilePrivacy") Private Profile:
+                                if canEdit
+                                    input#profilePrivacy(type="checkbox", checked=profileUser.privacy, disabled=!canEdit)
+                                else
+                                    span.readonly-value= profileUser.privacy ? "On" : "Off"
+                            if canEdit
+                                button(type="submit") Save Changes
+                            else
+                                p Read-only profile.
+
+            .movies-list
+                h3.centered Past Orders
+                table.orders-table
+                    thead
+                        tr
+                            th Order ID
+                            th Fees
+                            th Subtotal
+                            th Tax
+                            th Total
+                            th Movies
+                    tbody
+                        if orders.length === 0
+                            tr
+                                td(colspan="6") No orders yet.
+                        each order in orders
+                            tr
+                                td= String(order._id)
+                                td
+                                    if order.fees && Object.keys(order.fees).length > 0
+                                        each feeValue, feeName in order.fees
+                                            div #{feeName}: $#{Number(feeValue).toFixed(2)}
+                                    else
+                                        | $0.00
+                                td= '$' + Number(order.subtotal || 0).toFixed(2)
+                                td= '$' + Number(order.tax || 0).toFixed(2)
+                                td= '$' + Number(order.total || 0).toFixed(2)
+                                td
+                                    if order.movies && Object.keys(order.movies).length > 0
+                                        each movieList, serviceName in order.movies
+                                            if movieList.length > 0
+                                                div
+                                                    strong= serviceName + ':'
+                                                each movie in movieList
+                                                    div #{movie.id} - #{movie.title} (#{movie.year})
+                                    else
+                                        | No movies

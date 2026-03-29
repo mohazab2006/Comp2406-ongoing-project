@@ -1,0 +1,26 @@
+﻿doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        title Login - Movie Weekend Planner
+        link(rel="stylesheet", href="/styles/styles.css")
+        link(rel="stylesheet", href="/styles/editStyles.css")
+    body
+        include header.pug
+
+        main.auth-container
+            section.auth-card
+                h2 Sign In
+                if errorMessage
+                    p.error-message= errorMessage
+                form(method="POST", action="/login")
+                    .form-row
+                        label(for="username") Username:
+                        input#username(type="text", name="username", required)
+                    .form-row
+                        label(for="password") Password:
+                        input#password(type="password", name="password", required)
+                    button(type="submit") Sign In
+                p.auth-switch
+                    | New here? 
+                    a(href="/register") Register an account

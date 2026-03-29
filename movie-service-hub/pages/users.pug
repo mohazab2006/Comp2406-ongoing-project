@@ -1,0 +1,38 @@
+﻿doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        title Users - Movie Weekend Planner
+        link(rel="stylesheet", href="/styles/styles.css")
+        link(rel="stylesheet", href="/styles/editStyles.css")
+        script(src="/scripts/users.js", defer)
+    body
+        include header.pug
+
+        main.container
+            section.services-card.movies-list
+                h2 Registered Users
+                table.users-table
+                    thead
+                        tr
+                            th Username
+                            th Privacy
+                            th Remove
+                    tbody
+                        each user in users
+                            tr(data-user-id=String(user._id), data-private=user.privacy ? "true" : "false")
+                                td
+                                    if user.privacy
+                                        span.private-user(title="Private profile")= user.username
+                                    else
+                                        a(href=`/users/${user._id}`)= user.username
+                                td= user.privacy ? 'Private' : 'Public'
+                                td
+                                    img.remove-user-icon(
+                                        src="/images/remove.svg",
+                                        alt="Remove",
+                                        width="24",
+                                        height="24",
+                                        title="Remove this user",
+                                        data-id=String(user._id)
+                                    )

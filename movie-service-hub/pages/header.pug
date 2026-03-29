@@ -1,0 +1,18 @@
+﻿header
+    h1
+        img(src="/images/popcornLeft.png", width=50, alt="Popcorn Logo")
+        |  "Movie Weekend" Planner 
+        img(src="/images/popcornRight.png", width=50, alt="Popcorn Logo")
+
+    nav
+        a(class=activePage === "home" ? "active" : "", href="/") Home
+        if !currentUser
+            a(class=activePage === "login" ? "active" : "", href="/login") Login
+        else
+            a(class=activePage === "order" ? "active" : "", href="/order") Order Form
+            a(class=activePage === "stats" ? "active" : "", href="/stats") Statistics
+            if currentUser.admin
+                a(class=activePage === "users" ? "active" : "", href="/users") Users
+                a(class=activePage === "services" ? "active" : "", href="/services") Services
+            a(class=activePage === "profile" ? "active" : "", href=`/users/${currentUser._id}`) Profile
+            a(href="/logout") Logout
